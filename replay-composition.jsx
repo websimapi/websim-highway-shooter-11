@@ -269,7 +269,7 @@ const ReplayComposition = ({ replayData }) => {
       }, children: /* @__PURE__ */ jsxDEV(
         Img,
         {
-          src: powerup.type === "rapidFire" ? replayData.assets.rapidFire : replayData.assets.bomb,
+          src: powerup.type === "rapidFire" ? replayData.assets.rapidFire : powerup.type === "bomb" ? replayData.assets.bomb : replayData.assets.shieldPowerup,
           style: { width: "100%", height: "100%" }
         },
         void 0,
@@ -302,7 +302,7 @@ const ReplayComposition = ({ replayData }) => {
           false,
           {
             fileName: "<stdin>",
-            lineNumber: 266,
+            lineNumber: 270,
             columnNumber: 21
           }
         ),
@@ -322,13 +322,34 @@ const ReplayComposition = ({ replayData }) => {
           false,
           {
             fileName: "<stdin>",
-            lineNumber: 270,
+            lineNumber: 274,
             columnNumber: 21
+          }
+        ),
+        frameData.shieldCount > 0 && /* @__PURE__ */ jsxDEV(
+          Img,
+          {
+            src: replayData.assets.shield,
+            style: {
+              position: "absolute",
+              top: "-25%",
+              left: "-25%",
+              width: "150%",
+              height: "150%",
+              opacity: 0.8
+            }
+          },
+          void 0,
+          false,
+          {
+            fileName: "<stdin>",
+            lineNumber: 285,
+            columnNumber: 25
           }
         )
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 258,
+        lineNumber: 262,
         columnNumber: 17
       })
     ] }, void 0, true, {
@@ -351,7 +372,7 @@ const ReplayComposition = ({ replayData }) => {
         frameData.score
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 291,
+        lineNumber: 308,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("div", { style: {
@@ -373,17 +394,44 @@ const ReplayComposition = ({ replayData }) => {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 304,
+          lineNumber: 321,
           columnNumber: 25
         }
       )) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 297,
+        lineNumber: 314,
+        columnNumber: 17
+      }),
+      /* @__PURE__ */ jsxDEV("div", { style: {
+        display: "flex",
+        flexDirection: "row",
+        alignItems: "center",
+        marginTop: "10px"
+      }, children: Array.from({ length: frameData.shieldCount }).map((_, i) => /* @__PURE__ */ jsxDEV(
+        Img,
+        {
+          src: replayData.assets.shieldPowerup,
+          style: {
+            width: 50,
+            height: 50,
+            marginRight: "8px"
+          }
+        },
+        `shield-ui-${i}`,
+        false,
+        {
+          fileName: "<stdin>",
+          lineNumber: 339,
+          columnNumber: 25
+        }
+      )) }, void 0, false, {
+        fileName: "<stdin>",
+        lineNumber: 332,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 284,
+      lineNumber: 301,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV("div", { style: {
@@ -397,7 +445,7 @@ const ReplayComposition = ({ replayData }) => {
       textTransform: "uppercase"
     }, children: "Instant Replay" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 318,
+      lineNumber: 353,
       columnNumber: 13
     })
   ] }, void 0, true, {

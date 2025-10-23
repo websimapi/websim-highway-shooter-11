@@ -1,4 +1,6 @@
 import { checkCollision } from 'collision';
+import Barrel from 'barrel';
+import Enemy from 'enemy';
 
 export default class CollisionHandler {
     constructor(game) {

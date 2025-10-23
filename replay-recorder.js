@@ -57,7 +57,8 @@ export default class ReplayRecorder {
                 color: p.color
             })),
             score: this.game.score,
-            bombCount: this.game.player.bombCount
+            bombCount: this.game.player.bombCount,
+            shieldCount: this.game.player.shieldCount
         };
 
         this.frames.push(frame);
@@ -88,7 +89,9 @@ export default class ReplayRecorder {
                 barrier: 'barrier.png',
                 enemy: 'enemy.png',
                 rapidFire: 'rapid_fire.png',
-                bomb: 'bomb.png'
+                bomb: 'bomb.png',
+                shield: 'player_shield.png',
+                shieldPowerup: 'shield_powerup.png'
             },
             audio: {
                 shoot: 'shoot.mp3',
@@ -96,7 +99,9 @@ export default class ReplayRecorder {
                 destroy: 'destroy.mp3',
                 shatter: 'shatter.mp3',
                 bomb_explosion: 'bomb_explosion.mp3',
-                bomb_pickup: 'bomb_pickup.mp3'
+                bomb_pickup: 'bomb_pickup.mp3',
+                shield_pickup: 'shield_pickup.mp3',
+                shield_break: 'shield_break.mp3'
             }
         };
     }
