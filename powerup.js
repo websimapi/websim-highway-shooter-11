@@ -23,6 +23,12 @@ export default class PowerUp {
         } else if (this.type === 'shield') {
             this.image = this.game.assets.shieldImage;
             texture = this.game.assets.shieldTexturePowerup;
+        } else {
+            // Fallback for unknown powerup types to prevent crashes.
+            console.warn(`Unknown powerup type: "${type}". Defaulting to bomb.`);
+            this.type = 'bomb';
+            this.image = this.game.assets.bombImage;
+            texture = this.game.assets.bombTexture;
         }
 
         const geometry = new THREE.PlaneGeometry(this.width, this.height);

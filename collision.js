@@ -18,6 +18,14 @@ export function checkCollision(obj1, obj2) {
     ) {
         return false;
     }
+    
+    // Safety check for missing images before attempting pixel-perfect collision
+    if (!obj1.image || !obj2.image) {
+        console.warn('Collision check skipped: image missing for obj1 or obj2.', {obj1, obj2});
+        // Fallback to bounding box collision. Since we passed the AABB check above,
+        // we can consider this a collision.
+        return true;
+    }
 
     // Narrow phase: Pixel-perfect check
     const mask1 = getMask(obj1.image);
