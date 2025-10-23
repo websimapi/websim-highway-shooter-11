@@ -83,6 +83,7 @@ export default class Game {
             bombTexture: 'bomb.png',
             shieldTexture: 'player_shield.png',
             shieldTexturePowerup: 'shield_powerup.png',
+            shieldSegmentTexture: 'shield_segment.png',
         };
 
         const imagesToLoad = {

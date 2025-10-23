@@ -296,7 +296,7 @@ const ReplayComposition = ({ replayData }) => {
           Img,
           {
             src: replayData.assets.playerShip,
-            style: { width: "100%", height: "100%" }
+            style: { width: "100%", height: "100%", zIndex: 1 }
           },
           void 0,
           false,
@@ -315,7 +315,8 @@ const ReplayComposition = ({ replayData }) => {
               top: "5%",
               left: "10%",
               width: "80%",
-              height: "80%"
+              height: "80%",
+              zIndex: 2
             }
           },
           void 0,
@@ -336,14 +337,15 @@ const ReplayComposition = ({ replayData }) => {
               left: "-25%",
               width: "150%",
               height: "150%",
-              opacity: 0.8
+              opacity: 0.8,
+              zIndex: 3
             }
           },
           void 0,
           false,
           {
             fileName: "<stdin>",
-            lineNumber: 285,
+            lineNumber: 287,
             columnNumber: 25
           }
         )
@@ -372,7 +374,7 @@ const ReplayComposition = ({ replayData }) => {
         frameData.score
       ] }, void 0, true, {
         fileName: "<stdin>",
-        lineNumber: 308,
+        lineNumber: 311,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("div", { style: {
@@ -394,12 +396,12 @@ const ReplayComposition = ({ replayData }) => {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 321,
+          lineNumber: 324,
           columnNumber: 25
         }
       )) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 314,
+        lineNumber: 317,
         columnNumber: 17
       }),
       /* @__PURE__ */ jsxDEV("div", { style: {
@@ -421,17 +423,17 @@ const ReplayComposition = ({ replayData }) => {
         false,
         {
           fileName: "<stdin>",
-          lineNumber: 339,
+          lineNumber: 342,
           columnNumber: 25
         }
       )) }, void 0, false, {
         fileName: "<stdin>",
-        lineNumber: 332,
+        lineNumber: 335,
         columnNumber: 17
       })
     ] }, void 0, true, {
       fileName: "<stdin>",
-      lineNumber: 301,
+      lineNumber: 304,
       columnNumber: 13
     }),
     /* @__PURE__ */ jsxDEV("div", { style: {
@@ -445,7 +447,7 @@ const ReplayComposition = ({ replayData }) => {
       textTransform: "uppercase"
     }, children: "Instant Replay" }, void 0, false, {
       fileName: "<stdin>",
-      lineNumber: 353,
+      lineNumber: 356,
       columnNumber: 13
     })
   ] }, void 0, true, {

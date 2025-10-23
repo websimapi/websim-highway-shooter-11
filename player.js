@@ -70,14 +70,42 @@ export default class Player {
         this.weaponMesh.position.z = 0.1; // Slightly in front of bike
         this.mesh.add(this.weaponMesh);
 
-        // Shield Mesh
-        const shieldSize = bikeWidth * 1.5;
-        const shieldGeo = new THREE.PlaneGeometry(shieldSize, shieldSize);
-        const shieldMat = new THREE.MeshBasicMaterial({ map: this.game.assets.shieldTexture, transparent: true, opacity: 0.8 });
-        this.shieldMesh = new THREE.Mesh(shieldGeo, shieldMat);
-        this.shieldMesh.position.z = 0.2; // In front of weapon
-        this.shieldMesh.visible = false;
-        this.mesh.add(this.shieldMesh);
+        // Shield Segments
+        this.shieldSegments = [];
+        const shieldGroup = new THREE.Group();
+        shieldGroup.position.z = 0.2; // In front of weapon
+        this.mesh.add(shieldGroup);
+
+        const segmentSize = bikeWidth * 1.3;
+        const segmentGeo = new THREE.PlaneGeometry(segmentSize, segmentSize);
+        const shieldMat = new THREE.MeshBasicMaterial({
+            map: this.game.assets.shieldSegmentTexture,
+            transparent: true,
+            opacity: 0.8,
+            side: THREE.DoubleSide
+        });
+
+        // Front Shield
+        const frontShield = new THREE.Mesh(segmentGeo, shieldMat);
+        frontShield.position.y = bikeHeight * 0.35;
+        shieldGroup.add(frontShield);
+        this.shieldSegments.push(frontShield);
+
+        // Left Shield
+        const leftShield = new THREE.Mesh(segmentGeo, shieldMat);
+        leftShield.rotation.z = Math.PI / 2;
+        leftShield.position.x = -bikeWidth * 0.35;
+        shieldGroup.add(leftShield);
+        this.shieldSegments.push(leftShield);
+
+        // Right Shield
+        const rightShield = new THREE.Mesh(segmentGeo, shieldMat);
+        rightShield.rotation.z = -Math.PI / 2;
+        rightShield.position.x = bikeWidth * 0.35;
+        shieldGroup.add(rightShield);
+        this.shieldSegments.push(rightShield);
+
+        this.updateShieldVisuals();
     }
 
     resize() {
@@ -117,9 +145,6 @@ export default class Player {
         this.mesh.position.x = this.x + this.width / 2 - this.game.width / 2;
         this.mesh.position.y = -this.y - this.height / 2 + this.game.height / 2;
         this.mesh.rotation.z = this.rotation;
-
-        // Shield visibility
-        this.shieldMesh.visible = this.shieldCount > 0;
 
         // Automatic shooting
         if (this.shootTimer > this.shootCooldown) {
@@ -175,6 +200,7 @@ export default class Player {
         if (this.shieldCount < this.maxShields) {
             this.shieldCount++;
             this.game.onShieldUpdate(this.shieldCount);
+            this.updateShieldVisuals();
         }
     }
 
@@ -182,7 +208,16 @@ export default class Player {
         if (this.shieldCount > 0) {
             this.shieldCount--;
             this.game.onShieldUpdate(this.shieldCount);
+            this.updateShieldVisuals();
         }
+    }
+
+    updateShieldVisuals() {
+        if (!this.shieldSegments) return;
+        // This logic makes the shield build up progressively.
+        this.shieldSegments[0].visible = this.shieldCount >= 1; // Front
+        this.shieldSegments[1].visible = this.shieldCount >= 2; // Left
+        this.shieldSegments[2].visible = this.shieldCount >= 3; // Right
     }
 
     activateRapidFire() {
